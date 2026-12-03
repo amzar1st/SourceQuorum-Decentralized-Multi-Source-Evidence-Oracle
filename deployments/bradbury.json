@@ -11,7 +11,7 @@
   "runner": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
   "genvm_manager_release": "v0.6.0-rc18",
   "source_path": "contracts/source_quorum.py",
-  "source_sha256": "f39ff12d2ae5d8d7b3cd0a9b0b24c23b7f14fcc5bc79483d167ba5b2c4209f3b",
+  "source_sha256": "755a480cce19475d2e7ca9e60d7005301a5eb151af8729fbf9e1a1025ba874c7",
   "preflight": "Bradbury Studio UI loads the schema and displays a constructor with no parameters",
   "checks": {
     "sdk_tests": 33,

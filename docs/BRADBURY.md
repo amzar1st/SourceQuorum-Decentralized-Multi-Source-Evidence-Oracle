@@ -14,9 +14,9 @@ The official migration guidance identifies unknown/stale runner pins as the caus
 
 ## Checks performed
 
-GenVM lint and SDK validation passed (6 write methods, 2 view methods, no constructor parameters). All **33 SDK tests passed without warnings**, including captured validator agreement/dissent and challenge/deadline tests. The four-case offline demo matched its committed expected output. These semantic scenarios use controlled web/model mocks rather than live archived reports.
+GenVM lint, SDK validation and type checking passed (6 write methods, 2 view methods, no constructor parameters). All **33 SDK tests passed without warnings**, including captured validator agreement/dissent and challenge/deadline tests. The four-case offline demo matched its committed expected output. These semantic scenarios use controlled web/model mocks rather than live archived reports.
 
-The hosted Studio, connected to Bradbury, loaded `source_quorum_bradbury_v04.py` and displayed its deployment form. The uploaded source is byte-identical to `contracts/source_quorum.py`. This confirms schema/runtime compatibility; it is not a successful deployment receipt.
+The hosted Studio, connected to Bradbury, loaded `source_quorum_bradbury_checked.py` and displayed its deployment form. The uploaded source is byte-identical to `contracts/source_quorum.py`. This confirms schema/runtime compatibility; it is not a successful deployment receipt.
 
 ## Outstanding prerequisite
 

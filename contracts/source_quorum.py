@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 from datetime import datetime, timezone
+from typing import Any
 
 
 VERSION = "1.0.0"
@@ -175,7 +176,7 @@ LOCKED POLICY AND DOCUMENTS (JSON data follows):
 """ + canonical({"claim": claim["text"], "criteria": claim["criteria"], "cutoff": utc(claim["cutoff"]),
                   "sources": claim["sources"], "documents": documents})
         try:
-            answer = gl.nondet.exec_prompt(prompt, response_format="json")
+            answer: Any = gl.nondet.exec_prompt(prompt, response_format="json")
             require(isinstance(answer, dict) and set(answer) == {"rows", "related"}, "Invalid assessment shape")
             extracted = answer["rows"]
             require(isinstance(extracted, list) and len(extracted) == len(documents), "Missing assessment rows")
