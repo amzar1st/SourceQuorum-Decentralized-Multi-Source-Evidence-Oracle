@@ -4,6 +4,8 @@ permissions:
   contents: read
 jobs:
   contract:
+    env:
+      GENVM_VERSION: v0.6.0-rc18
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

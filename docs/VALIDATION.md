@@ -1,5 +1,7 @@
 # Validation record — November 18, 2026
 
+This is the historical legacy-source validation record for commit `65d726cd2c5c06227d252ded83d25cfb6ac258d1`. The December 3 GenVM v0.4 migration is documented separately in [BRADBURY.md](BRADBURY.md).
+
 ## Local SDK validation
 
 | Check | Observed result |

@@ -33,5 +33,7 @@
     }
   },
   "checked_at_utc": "2026-11-18T16:48:54.239957+00:00",
-  "proof_screenshot": "docs/studio-proof.jpg"
+  "proof_screenshot": "docs/studio-proof.jpg",
+  "source_commit": "65d726cd2c5c06227d252ded83d25cfb6ac258d1",
+  "source_note": "Historical legacy source; the current default-branch source has been migrated to GenVM v0.4."
 }

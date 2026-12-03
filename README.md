@@ -6,13 +6,17 @@ This repository contains the standalone contract, ABI, SDK-based tests, a reprod
 
 ## Status
 
+**December 3, 2026:** migrated the contract to the GenVM v0.4 runner required by Bradbury Phase 3, including current contract/storage imports and `gl.vm.run_nondet`. All 33 tests and the four-scenario offline demo pass on the updated SDK with closure serialization checked. Bradbury loads the deployment schema. **Testnet deployment is pending verified funding; there is no testnet contract address yet.** See [Bradbury deployment preparation](docs/BRADBURY.md).
+
+The November 18 deployment below is historical evidence for the legacy source at commit `65d726cd2c5c06227d252ded83d25cfb6ac258d1`; it is not a deployment of the current source.
+
 Implemented and checked on November 18, 2026: **33 SDK tests passed**, GenVM lint/validation and type checking passed, and the four-case offline demo matched its expected output.
 
 Deployed with the hosted Studio built-in account at `0x71B6C44Ab78C8CE18f9CEfdd20C0a94a2cb9F536`. The live empty-evidence smoke claim completed creation, registry locking, verification, and finalization under Normal (Full Consensus), returning `INSUFFICIENT` with `final: true`. This is a **Studio simulator deployment**, not a testnet/mainnet deployment or a live semantic fact-verification demonstration. [Deployment and receipt record](deployments/studio.json) · [Validation report](docs/VALIDATION.md).
 
 ## Quick start
 
-Requires Python 3.12+. Tests and the demo explicitly select GenVM SDK release `v0.2.16`, matching the contract dependency header, so a fresh machine does not follow an incompatible latest release.
+Requires Python 3.12+. The current contract pins the GenVM v0.4 runner used by Bradbury Phase 3. Tests and the demo explicitly select the `genvm-manager` release `v0.6.0-rc18`; CI uses the same release.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -93,7 +97,7 @@ The tool prints ready-to-use argument values only after validating its response.
 
 ## Consensus and auditability
 
-`gl.vm.run_nondet_unsafe` uses an independent leader/validator pair. The validator re-runs the complete archive retrieval and semantic extraction, then compares **all stable decision fields**: per-item stance, publication time, exclusion reason, dependence edges, canonical source groups, corroboration counts, and derived verdict. JSON shape validation alone is never sufficient.
+`gl.vm.run_nondet` uses an independent leader/validator pair. The validator re-runs the complete archive retrieval and semantic extraction, then compares **all stable decision fields**: per-item stance, publication time, exclusion reason, dependence edges, canonical source groups, corroboration counts, and derived verdict. JSON shape validation alone is never sufficient.
 
 Policy/source hashes use canonical ASCII JSON and SHA-256; evidence hashes cover exact full response bytes. Accepted history entries retain assessment rows, timestamps, evidence counts, and an evidence-set hash. The creator cannot rewrite any of these through the public interface. Transaction time is GenVM's deterministic `datetime.now(timezone.utc)`.
 

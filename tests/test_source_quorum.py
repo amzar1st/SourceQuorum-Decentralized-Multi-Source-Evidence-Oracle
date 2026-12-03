@@ -28,7 +28,7 @@ def state(c):
 def setup(direct_vm, direct_deploy):
     direct_vm.check_pickling = True
     warp(direct_vm, "2026-11-09T12:00:00Z")
-    c = direct_deploy(PATH, sdk_version="v0.2.16")
+    c = direct_deploy(PATH, sdk_version="v0.6.0-rc18")
     c.create_claim("mainnet", "Did XYZ launch mainnet by Nov 10?", "Public production mainnet, excluding testnets.",
                    ts("2026-11-10T23:59:59Z"), ts("2026-11-11T00:00:00Z"), 2, 60)
     c.register_sources("mainnet", json.dumps(SOURCES))
@@ -49,9 +49,9 @@ def web(vm, args, body, status=200, capture="Mon, 09 Nov 2026 00:00:00 GMT"):
 
 
 def model(vm, stances, related=None, dates=None):
-    vm.mock_llm(r"SourceQuorum evidence classification", json.dumps({
+    vm.mock_llm(r"SourceQuorum evidence classification", json.dumps(json.dumps({
         "rows": [{"index": i, "stance": s, "published_at": (dates or {}).get(i, "2026-11-08T23:59:59Z")}
-                 for i, s in enumerate(stances) if s is not None], "related": related or []}))
+                 for i, s in enumerate(stances) if s is not None], "related": related or []})))
 
 
 def initial(c, vm, stances, related=None, dates=None):
@@ -150,7 +150,7 @@ def test_malformed_model_fails_closed(setup, answer):
     args, body = record(0)
     c.submit_evidence(*args)
     web(vm, args, body)
-    vm.mock_llm(r".*", answer)
+    vm.mock_llm(r".*", json.dumps(answer))
     warp(vm, "2026-11-11T00:00:00Z")
     c.verify_claim("mainnet")
     assert state(c)["verdict"] == "INSUFFICIENT"
@@ -287,7 +287,7 @@ def test_evidence_validation(setup, mutation):
 
 def test_owned_domains_cannot_supply_quorum(direct_vm, direct_deploy):
     warp(direct_vm, "2026-11-09T12:00:00Z")
-    c = direct_deploy(PATH, sdk_version="v0.2.16")
+    c = direct_deploy(PATH, sdk_version="v0.6.0-rc18")
     c.create_claim("mainnet", "Claim", "Criteria", ts("2026-11-10T23:59:59Z"), ts("2026-11-11T00:00:00Z"), 2, 60)
     sources = [dict(s, publisher="same") for s in SOURCES]
     with direct_vm.expect_revert("Too few publisher groups"):

@@ -1,0 +1,22 @@
+{
+  "network": "Bradbury Phase 3",
+  "chain_id": 4221,
+  "genesis_hash": "0x17d89764d4f4f963158fc4c5e8f2cb670c2837740b35f37081c12860c3df97e4",
+  "deployer": "0xd410A16A05022918E5F8FBC0f4aCBA41AD86F00C",
+  "status": "AWAITING_VERIFIED_FUNDING",
+  "contract_address": null,
+  "transaction_hash": null,
+  "checked_at_utc": "2026-12-03T06:02:40.019584+00:00",
+  "balance_wei": "0",
+  "runner": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
+  "genvm_manager_release": "v0.6.0-rc18",
+  "source_path": "contracts/source_quorum.py",
+  "source_sha256": "f39ff12d2ae5d8d7b3cd0a9b0b24c23b7f14fcc5bc79483d167ba5b2c4209f3b",
+  "preflight": "Bradbury Studio UI loads the schema and displays a constructor with no parameters",
+  "checks": {
+    "sdk_tests": 33,
+    "offline_demo": "four scenarios pass with captured validator replay and finalization",
+    "closure_serialization": "enabled; cloudpickle installed"
+  },
+  "submission_note": "No deployment transaction was submitted. Automatic approval review blocked submission while funding remained unverified."
+}
